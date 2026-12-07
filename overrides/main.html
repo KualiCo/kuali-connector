@@ -10,6 +10,15 @@
 {% endblock %}
 
 {% block extrahead %}
+  {#- Temporary redirect: every docs page (and the 404 page, which extends this
+      template) sends readers to the Kuali Connector page on kuali.co. GitHub Pages
+      can't send an HTTP 302, so the redirect happens in the browser. The script runs
+      first; the delayed meta refresh is the no-JS fallback, and its non-zero delay
+      tells crawlers the move is temporary. Raw files such as /install.sh and
+      /install.ps1 don't use this template and keep working. To undo, delete these
+      two tags. -#}
+  <script>location.replace("https://www.kuali.co/platform/kuali-connector")</script>
+  <meta http-equiv="refresh" content="1; url=https://www.kuali.co/platform/kuali-connector">
   {{ super() }}
   <script>
     /* Apply the user's saved theme (system | light | dark) before first paint.
