@@ -1,6 +1,14 @@
 # Developer guide
 
-How the Kuali Connector docs site is built, previewed, and deployed. If you're an end user looking for how to **use** the Connector, go to <https://connector.kuali.co> instead.
+How the Kuali Connector docs site is built, previewed, and deployed. If you're an end user looking for the Connector, go to <https://www.kuali.co/platform/kuali-connector> instead.
+
+## Temporary redirect to kuali.co
+
+Every page on <https://connector.kuali.co> currently redirects to <https://www.kuali.co/platform/kuali-connector>. GitHub Pages can't send an HTTP redirect, so `overrides/main.html` adds a script and a delayed meta refresh to every page, including the 404 page. The redirect isn't an HTTP 301, so browsers don't cache it, and the non-zero meta-refresh delay tells crawlers it's temporary.
+
+Raw files don't use the theme template, so `/install.sh` and `/install.ps1` are still served as-is. Keep them working: the README and the installers point users at them.
+
+To undo the redirect, delete the two redirect tags at the top of the `extrahead` block in `overrides/main.html` and merge to `main`. `mkdocs serve` adds the redirect too, so remove the tags locally to preview the docs.
 
 ## Repository layout
 
